@@ -1,0 +1,58 @@
+-----MOTOR FINANCIERO------ 
+
+CÓMO ABRIRLO:
+
+Mantén index.html, estilos.css y app.js en la misma carpeta. Abre
+index.html en el navegador, directamente o con Live Server desde VS Code.
+
+CÓMO USARLO:
+
+Elige interés simple, interés compuesto o préstamo personal. Introduce
+el capital en euros y el tipo de interés anual en porcentaje. Para los
+dos cálculos de interés, introduce el plazo en años. Para el préstamo,
+introduce el plazo en meses enteros, con un mínimo de 1.
+
+En interés compuesto, si dejas vacía la frecuencia de capitalización,
+se aplican 12 capitalizaciones al año. Pulsa «Calcular» para ver el
+capital final o la cuota mensual. Cada operación válida se añade al
+historial común.
+
+RA 1 — ARQUITECTURA Y DEPURACIÓN
+
+El motor se ejecuta en el navegador con JavaScript puro. Los datos del
+cálculo se procesan localmente y el resultado aparece sin esperar una
+petición HTTP. Cada dispositivo realiza sus propios cálculos, de modo
+que el servidor, si se publica la página, solo entrega los archivos.
+Una vez cargados, se puede seguir calculando sin conexión mientras la
+página siga abierta. El historial se guarda en un array en memoria y se
+vacía al recargar.
+
+La ejecución depende del navegador y del dispositivo. El código es
+visible y modificable. Si la aplicación gestionara pagos o saldos
+reales, el servidor tendría que validar los datos y calcular el importe
+definitivo.
+
+Durante el desarrollo usé la consola de DevTools (F12) para comprobar
+con console.log() y typeof que .value devuelve texto y que Number()
+convierte una entrada numérica válida en un número. También usé
+console.table(historial) para revisar las operaciones guardadas.
+
+RA 2 Y RA 4 — LÓGICA Y ESTRUCTURAS DE DATOS
+
+Las funciones de cálculo reciben datos numéricos y devuelven el
+resultado. Los formularios usan if para validar los valores antes de
+guardar la operación. mostrarHistorial() recorre el array con forEach()
+y usa switch para mostrar el capital final o la cuota mensual según el
+tipo de operación.
+
+PRUEBAS REPRODUCIBLES
+
+Realiza estas pruebas en orden, sin recargar la página.
+
+1. Interés simple. 200 €, 3,5 % y 3 años → 221.00 €.
+2. Interés compuesto. 1000 €, 10 %, 2 años y 1 capitalización anual
+   → 1210.00 €. Si dejas vacía la capitalización y vuelves a calcular,
+   el resultado esperado es 1220.39 €.
+3. Préstamo. 1200 €, 0 % y 6 meses → 200.00 €/mes.
+4. En el mismo préstamo, escribe 1,5 en el plazo. Debe aparecer el
+   aviso del plazo y el historial debe conservar sus cuatro entradas.

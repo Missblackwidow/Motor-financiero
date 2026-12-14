@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Motor financiero</title>
+    <link rel="stylesheet" href="estilos.css">
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <h1>Tu motor financiero online</h1>
+        <h2>Pensamos por ti</h2>
+    </header>
+    <main>
+        <div class="contenedor">
+            <div class="tarjeta">
+                <form id="form-simple">
+                    <div class="campo">
+                        <p class="tipo-interes">Interés simple</p>
+                        <label for="capital-simple">Capital (€)</label>
+                        <input id="capital-simple" name="capital" type="text" inputmode="decimal"
+                            placeholder="1000" autocomplete="off">
+                        <label for="interes-simple">Tipo de interés anual (%)</label>
+                        <input id="interes-simple" name="interes-anual" type="text" inputmode="decimal"
+                            placeholder="3,5" autocomplete="off">
+                        <label for="anios-simple">Duración (años)</label>
+                        <input id="anios-simple" name="anios" type="text" inputmode="numeric" placeholder="5"
+                            autocomplete="off">
+                    </div>
+
+                    <div class="botones">
+                        <button id="btn-calcular-simple" name="calcular" value="calcular"
+                            type="submit">Calcular</button>
+                        <button id="btn-vaciar-simple" name="vaciar" value="vaciar" type="reset">Vaciar campos</button>
+                    </div>
+                    <p id="resultado-simple" role="status"></p>
+                </form>
+                
+
+            </div>
+            <div class="tarjeta">
+                <form id="form-compuesto">
+                    <div class="campo">
+                        <p class="tipo-interes">Interés compuesto</p>
+                        <label for="capital-compuesto">Capital (€)</label>
+                        <input id="capital-compuesto" name="capital" type="text" inputmode="decimal" placeholder="1000"
+                            autocomplete="off">
+                        <label for="interes-compuesto">Tipo de interés anual (%)</label>
+                        <input id="interes-compuesto" name="interes-anual" type="text" inputmode="decimal"
+                            placeholder="3,5" autocomplete="off">
+                        <label for="anios-compuesto">Duración (años)</label>
+                        <input id="anios-compuesto" name="anios" type="text" inputmode="numeric" placeholder="5"
+                            autocomplete="off">
+                        <label for="capitalizacion">Capitalizaciones al año (opcional, 12 al año)</label>
+                        <input id="capitalizacion" name="capitalizacion" type="text" inputmode="numeric"
+                            placeholder="12" autocomplete="off">
+                    </div>
+                    <div class="botones">
+                        <button id="btn-calcular-compuesto" name="calcular" value="calcular"
+                            type="submit">Calcular</button>
+                        <button id="btn-vaciar-compuesto" name="vaciar" value="vaciar" type="reset">Vaciar
+                            campos</button>
+                    </div>
+                    <p id="resultado-compuesto"></p>
+                </form>
+            </div>
+            <div class="tarjeta">
+                <form id="form-prestamo">
+                    <div class="campo">
+                        <p class="tipo-interes">Préstamo personal</p>
+                        <label for="capital-prestamo">Capital (€)</label>
+                        <input id="capital-prestamo" name="capital" type="text" inputmode="decimal"
+                            placeholder="1000" autocomplete="off">
+                        <label for="interes-prestamo">Tipo de interés anual (%)</label>
+                        <input id="interes-prestamo" name="interes-anual" type="text" inputmode="decimal"
+                            placeholder="3,5" autocomplete="off">
+                        <label for="meses-prestamo">Duración (12 meses)</label>
+                        <input id="meses-prestamo" name="anios" type="text" inputmode="numeric" placeholder="12"
+                            autocomplete="off">
+                    </div>
+                    <div class="botones">
+                        <button id="btn-calcular-prestamo" name="calcular" value="calcular"
+                            type="submit">Calcular</button>
+                        <button id="btn-vaciar-prestamo" name="vaciar" value="vaciar" type="reset">Vaciar
+                            campos</button>
+                    </div>
+                    <p id="resultado-prestamo"></p>
+                </form>
+            </div>
+            <div class="contenedor-historial">
+                <h1>Historial de cálculos</h1>
+                <ul id="historial"></ul>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>
